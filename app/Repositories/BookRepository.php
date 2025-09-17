@@ -10,9 +10,9 @@ class BookRepository implements BookRepositoryInterface
     {
         return Book::all();
     }
-    public function find(int $id)
+    public function find(string $slug)
     {
-        return Book::find($id);
+        return Book::where('slug', $slug)->first();
     }
     public function create(mixed $data)
     {

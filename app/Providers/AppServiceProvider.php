@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Repositories\BookRepository;
+use App\Repositories\BookRepositoryInterface;
 use App\Repositories\LoanRepository;
 use App\Repositories\LoanRepositoryInterface;
 use App\Repositories\UserRepository;
@@ -16,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
+        $this->app->bind(BookRepositoryInterface::class, BookRepository::class);
         $this->app->bind(LoanRepositoryInterface::class, LoanRepository::class);
     }
 

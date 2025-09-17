@@ -17,7 +17,8 @@ Route::prefix('v1')->group(function() {
     });
 
     Route::prefix('books')->group(function() {
-        Route::post('get', [BookController::class, 'getBook']);
+        Route::get('all', [BookController::class, 'getAllBook']);
+        Route::get('{slug}', [BookController::class, 'getBook']);
         Route::post('add', [BookController::class, 'addBook']);
         Route::post('edit/{id}', [BookController::class, 'editBook']);
     });
