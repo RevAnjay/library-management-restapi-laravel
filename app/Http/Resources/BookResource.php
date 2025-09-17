@@ -17,6 +17,7 @@ class BookResource extends JsonResource
         // return parent::toArray($request);
         return [
             'title' => $this->title,
+            'slug' => $this->slug,
             'author' => $this->author,
             'stock' => $this->stock
         ];
