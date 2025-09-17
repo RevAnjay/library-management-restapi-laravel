@@ -10,5 +10,6 @@ class Loan extends Model
         'user_id',
         'book_id',
         'due_date',
+        'returned_at'
     ];
 }

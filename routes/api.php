@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -15,5 +16,9 @@ Route::prefix('v1')->group(function() {
         Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'Logout']);
     });
 
-    Route::prefix('');
+    Route::prefix('books')->group(function() {
+        Route::post('get', [BookController::class, 'getBook']);
+        Route::post('add', [BookController::class, 'addBook']);
+        Route::post('edit/{id}', [BookController::class, 'editBook']);
+    });
 });
