@@ -18,6 +18,7 @@ return new class extends Migration
             $table->dateTime('loaned_at')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->dateTime('due_date');
             $table->dateTime('returned_at')->nullable();
+            $table->string('status')->default('borrowed');
             $table->timestamps();
         });
     }

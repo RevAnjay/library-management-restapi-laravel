@@ -47,4 +47,33 @@ class BookController extends Controller
             return ResponseHelper::error(null, $th->getMessage());
         }
     }
+
+
+    public function editBook(BookRequest $request, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $book = $this->bookRepo->update($request, $id);
+
+            DB::commit();
+            return ResponseHelper::success($book, 'berhasil mengubah data buku');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return ResponseHelper::error(null, $th->getMessage());
+        }
+    }
+
+    public function deleteBook($id)
+    {
+        DB::beginTransaction();
+        try {
+            $this->bookRepo->delete($id);
+
+            DB::commit();
+            return ResponseHelper::success(null, 'berhasil menghapus buku');
+        } catch(\Throwable $th) {
+            DB::rollBack();
+            return ResponseHelper::error(null, $th->getMessage());
+        }
+    }
 }

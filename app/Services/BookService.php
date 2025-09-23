@@ -16,4 +16,5 @@ class BookService
 
         return new BookResource($book);
     }
+
 }

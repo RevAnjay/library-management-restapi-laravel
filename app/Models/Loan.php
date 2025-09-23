@@ -10,6 +10,17 @@ class Loan extends Model
         'user_id',
         'book_id',
         'due_date',
-        'returned_at'
+        'returned_at',
+        'status'
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function book()
+    {
+        return $this->belongsTo(Book::class);
+    }
 }

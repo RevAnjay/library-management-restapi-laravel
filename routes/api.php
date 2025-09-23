@@ -10,16 +10,19 @@ use Illuminate\Support\Facades\Route;
 // })->middleware('auth:sanctum');
 
 Route::prefix('v1')->group(function() {
-    Route::prefix('auth')->group(function() {
-        Route::post('register', [AuthController::class, 'Register']);
-        Route::post('login', [AuthController::class, 'Login']);
-        Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'Logout']);
+    Route::prefix('auth')->controller(AuthController::class)->group(function() {
+        Route::post('register', 'Register');
+        Route::post('login', 'Login');
+        Route::middleware('auth:sanctum')->post('logout',  'Logout');
     });
 
-    Route::prefix('books')->group(function() {
+    Route::middleware('auth:sanctum')->prefix('books')->group(function() {
         Route::get('all', [BookController::class, 'getAllBook']);
         Route::get('{slug}', [BookController::class, 'getBook']);
-        Route::post('add', [BookController::class, 'addBook']);
-        Route::post('edit/{id}', [BookController::class, 'editBook']);
+        Route::middleware('role:admin')->group(function() {
+            Route::post('add', [BookController::class, 'addBook']);
+            Route::put('{id}', [BookController::class, 'editBook']);
+            Route::delete('{id}', [BookController::class, 'deleteBook']);
+        });
     });
 });

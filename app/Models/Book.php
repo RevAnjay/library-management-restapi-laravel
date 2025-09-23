@@ -13,4 +13,9 @@ class Book extends Model
         'author',
         'stock'
     ];
+
+    public function loans()
+    {
+        return $this->hasMany(Loan::class);
+    }
 }
