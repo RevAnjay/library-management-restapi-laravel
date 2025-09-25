@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\UserRegistered;
 use App\Helpers\ResponseHelper;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
@@ -25,6 +26,8 @@ class UserService
         $validated['password'] = Hash::make($validated['password']);
 
         $user = $this->userRepository->create($validated);
+
+        event(new UserRegistered($user));
 
         return (object) [
             'user' => new UserResource($user),
